@@ -7,19 +7,12 @@ export const styles = createStaticStyles(({ css, cssVar }) => ({
     inset: 0;
   `,
 
-  // Content area - dark mode
-  contentDark: css`
+  content: css`
     overflow: hidden;
     background: linear-gradient(
-      to bottom,
-      ${cssVar.colorBgContainer},
-      var(--content-bg-secondary, ${cssVar.colorBgContainer})
+      155deg,
+      var(--lobe-color-bg-container-secondary),
+      ${cssVar.colorBgContainer} 65%
     );
-  `,
-
-  // Content area - light mode
-  contentLight: css`
-    overflow: hidden;
-    background: var(--content-bg-secondary, ${cssVar.colorBgContainer});
   `,
 }));

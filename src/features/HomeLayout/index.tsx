@@ -1,9 +1,8 @@
-import { Flexbox, useTheme } from '@lobehub/ui';
-import { Activity, type FC, type ReactNode, useEffect, useMemo, useState } from 'react';
+import { Flexbox } from '@lobehub/ui';
+import { Activity, type FC, type ReactNode, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { useIsDark } from '@/hooks/useIsDark';
 
 import HomeAgentIdSync from './HomeAgentIdSync';
 import { isHomePathname } from './isHomePathname';
@@ -15,8 +14,6 @@ interface LayoutProps {
 }
 
 const Layout: FC<LayoutProps> = ({ children }) => {
-  const isDarkMode = useIsDark();
-  const theme = useTheme(); // Keep for colorBgContainerSecondary (not in cssVar)
   const { pathname } = useLocation();
   const activeSlug = useActiveWorkspaceSlug();
   const isHomeRoute = isHomePathname(pathname, activeSlug);
@@ -26,14 +23,6 @@ const Layout: FC<LayoutProps> = ({ children }) => {
   useEffect(() => {
     if (isHomeRoute) setHasActivated(true);
   }, [isHomeRoute]);
-
-  // CSS variable for dynamic background color (colorBgContainerSecondary is not in cssVar)
-  const cssVariables = useMemo<Record<string, string>>(
-    () => ({
-      '--content-bg-secondary': theme.colorBgContainerSecondary,
-    }),
-    [theme.colorBgContainerSecondary],
-  );
 
   if (!hasActivated) return null;
 
@@ -50,12 +39,7 @@ const Layout: FC<LayoutProps> = ({ children }) => {
         style={isHomeRoute ? undefined : { display: 'none' }}
         width={'100%'}
       >
-        <Flexbox
-          className={isDarkMode ? styles.contentDark : styles.contentLight}
-          flex={1}
-          height={'100%'}
-          style={cssVariables}
-        >
+        <Flexbox className={styles.content} flex={1} height={'100%'}>
           {content}
         </Flexbox>
 

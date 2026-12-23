@@ -283,3 +283,18 @@ html.desktop[data-window-fullscreen] body {
     font-size: var(--lobe-density-page-title-font-size);
   }
 }
+
+[data-chat-theme='violet'][data-theme='dark'] {
+  color-scheme: dark;
+
+  --lobe-color-bg-base: #160e26;
+  --lobe-color-bg-layout: #160e26;
+  --lobe-color-bg-container: #24153f;
+  --lobe-color-bg-container-secondary: #301e51;
+  --lobe-color-bg-elevated: #39265b;
+  --lobe-color-border: #594277;
+  --lobe-color-border-secondary: #412d62;
+
+  color: var(--lobe-color-text);
+  background: var(--lobe-color-bg-layout);
+}

@@ -6,14 +6,16 @@ import * as stylex from '@stylexjs/stylex';
 import { type FC } from 'react';
 import { Suspense } from 'react';
 import { HotkeysProvider } from 'react-hotkeys-hook';
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 
+import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
 import RouteSegmentSkeleton from '@/components/Skeleton/RouteSegment';
 import { isDesktop } from '@/const/version';
 import { BANNER_HEIGHT } from '@/features/AlertBanner/CloudBanner';
 import DesktopLayoutContainer from '@/features/DesktopLayoutContainer';
 import AuthRequiredModal from '@/features/Electron/AuthRequiredModal';
+import { isHomePathname } from '@/features/HomeLayout/isHomePathname';
 import HotkeyHelperPanel from '@/features/HotkeyHelperPanel';
 import NavPanelShell from '@/features/NavPanel/Shell';
 import { DndContextWrapper } from '@/features/ResourceManager/DndContextWrapper';
@@ -40,6 +42,11 @@ const WhatsNew = dynamic(() => import('@/features/WhatsNew'));
 // index.desktop.tsx; only the auth recovery pair stays here so a desktop build
 // that falls back to this layout can still re-login.
 const Layout: FC = () => {
+  const { pathname } = useLocation();
+  const slug = useActiveWorkspaceSlug();
+  const route =
+    slug && pathname.startsWith(`/${slug}/`) ? pathname.slice(slug.length + 1) : pathname;
+  const isChat = isHomePathname(pathname, slug) || /^\/(agent|group)(?:\/|$)/.test(route);
   const { isPWA } = usePlatform();
   const { showCloudPromotion } = useServerConfigStore(featureFlagsSelectors);
 
@@ -53,6 +60,9 @@ const Layout: FC = () => {
         <DndContextWrapper>
           <Flexbox
             horizontal
+            data-chat-theme={isChat ? 'violet' : undefined}
+            data-primary-color={isChat ? 'purple' : undefined}
+            data-theme={isChat ? 'dark' : undefined}
             height={showCloudPromotion ? `calc(100% - ${BANNER_HEIGHT}px)` : '100%'}
             width={'100%'}
             className={
