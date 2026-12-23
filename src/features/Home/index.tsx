@@ -40,6 +40,7 @@ import {
   HOME_PORTRAIT_INSET,
   HOME_PORTRAIT_WIDTH,
 } from './portraitFraming';
+import QuickStartGuide from './QuickStartGuide';
 import { RAIL_INBOX_PROPS, resolveRailEmpty, resolveRailVisibility } from './railVisibility';
 
 // The "View run" button on brief cards only writes drawer state to the task
@@ -505,9 +506,10 @@ const Home = memo(() => {
             </div>
           )}
         </div>
-        <div className={styles.inputArea}>
+        <Flexbox className={styles.inputArea} gap={12}>
+          <QuickStartGuide />
           <InputArea inputValue={inputValue} onInputValueChange={handleInputValueChange} />
-        </div>
+        </Flexbox>
         {drawers}
       </Flexbox>
     );
@@ -541,6 +543,7 @@ const Home = memo(() => {
         gap={mainGap}
       >
         <Flexbox className={styles.inputArea} gap={12}>
+          <QuickStartGuide />
           <InputArea inputValue={inputValue} onInputValueChange={handleInputValueChange} />
         </Flexbox>
         <HomeModeContent
