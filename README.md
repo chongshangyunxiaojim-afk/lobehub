@@ -43,6 +43,16 @@ They take on work by themselves and get better every week.
 
 </div>
 
+## About this fork
+
+This [LobeHub](https://github.com/lobehub/lobehub) fork adds a deep purple chat theme and the greeting “你的专属 AI 助手” (Your personal AI assistant). A three-step guide above the home page input walks you through choosing a model, asking a question and reading the answer. The backend also handles Windows project paths containing Chinese characters.
+
+### Run the customized version locally
+
+1. Install Node.js, Bun and pnpm. Clone this fork using the command in the development section below, then run `pnpm install` in the repository root.
+2. Prepare a PostgreSQL database with pgvector. Use [the development example](./.env.example.development) to create `.env.development.local`. Set `DATABASE_URL`, `DATABASE_DRIVER=node` and `APP_URL=http://localhost:3010`. Generate separate secrets for `AUTH_SECRET` and `KEY_VAULTS_SECRET` and keep them local. If pg_search is unavailable, set `FTS_SEARCH_PROVIDER=pg_like`.
+3. Run `pnpm db:migrate` to initialize the tables, then `bun run dev` to start the app. Open the server URL printed in the terminal (usually [localhost:3010](http://localhost:3010)). Sign in and configure a model provider to try the chat.
+
 <details>
 <summary><kbd>Table of contents</kbd></summary>
 
@@ -317,7 +327,7 @@ You can use GitHub Codespaces for online development:
 Or clone it for local development:
 
 ```fish
-$ git clone https://github.com/lobehub/lobehub.git
+$ git clone https://github.com/chongshangyunxiaojim-afk/lobehub.git
 $ cd lobehub
 $ pnpm install
 $ bun run dev       # Full-stack (Hono server + Vite SPA)
