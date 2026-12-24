@@ -43,6 +43,16 @@
 
 </div>
 
+## 这个版本有哪些变化？
+
+这是基于 [LobeHub 官方项目](https://github.com/lobehub/lobehub) 改造的个人版本。聊天界面采用深紫色主题，首页标语为“你的专属 AI 助手”。输入框上方的快速引导卡片分三步介绍如何使用聊天功能：选择 AI 模型、输入问题、获取回答。这个版本还修复了 Windows 后端启动时无法正确识别中文路径的问题。
+
+### 在本地运行这个版本
+
+1. 安装 Node.js、Bun 和 pnpm。使用下方开发章节的命令克隆本仓库，在项目根目录运行 `pnpm install` 安装依赖。
+2. 准备支持 pgvector 的 PostgreSQL 数据库。参考[开发配置示例](./.env.example.development)创建 `.env.development.local`，填写 `DATABASE_URL`，设置 `DATABASE_DRIVER=node` 和 `APP_URL=http://localhost:3010`。为 `AUTH_SECRET` 和 `KEY_VAULTS_SECRET` 分别生成随机密钥，仅保存在本地。若数据库没有 pg_search 扩展，设置 `FTS_SEARCH_PROVIDER=pg_like`。
+3. 运行 `pnpm db:migrate` 初始化数据表，再运行 `bun run dev` 启动应用。打开终端输出的服务地址（通常为 [localhost:3010](http://localhost:3010)），登录后配置模型服务，即可尝试聊天。
+
 <details>
 <summary><kbd>目录树</kbd></summary>
 
@@ -314,7 +324,7 @@ docker compose up -d
 或者使用以下命令进行本地开发：
 
 ```fish
-$ git clone https://github.com/lobehub/lobehub.git
+$ git clone https://github.com/chongshangyunxiaojim-afk/lobehub.git
 $ cd lobehub
 $ pnpm install
 $ bun run dev          # 全栈开发（Hono 服务端 + Vite SPA）
